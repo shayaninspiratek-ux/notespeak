@@ -80,7 +80,7 @@ p { margin: 0; }
 
 /* ---------- the reading: floods with the note's colour ---------- */
 .reading { position: relative; overflow: hidden; border-radius: 4px; background: var(--sheet); border: 1.5px solid var(--ink); color: var(--ink);
-           display: grid; grid-template-columns: 1fr auto; grid-template-areas: "body seen" "odds odds"; gap: 1.25rem 1.5rem; padding: clamp(1.25rem, 3vw, 2.5rem); min-height: 100%; transition: background-color .25s, color .25s; }
+           display: grid; grid-template-columns: 1fr auto; grid-template-areas: "body seen" "odds odds"; gap: 1.25rem 1.5rem; padding: clamp(1.25rem, 3vw, 2.5rem); min-height: 100%; }
 .reading[data-state="sure"] { background: var(--note); border-color: var(--note); color: #fff; }
 .reading[data-state="unsure"] { background: repeating-linear-gradient(135deg, var(--sheet) 0 14px, #e3e8df 14px 28px); }
 .rosette { position: absolute; right: -9%; top: -22%; width: min(58%, 30rem); fill: none; stroke: currentColor; stroke-width: .5; opacity: .16; pointer-events: none; }

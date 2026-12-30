@@ -79,6 +79,7 @@ def main(data, out, weights, epochs=14, final_threshold=None):
     X = {p: np.load(f"{data}/X_{p}.npy") for p in ("train", "val", "test")}
     y = {p: np.load(f"{data}/y_{p}.npy") for p in ("train", "val", "test")}
     n_classes = int(y["train"].max()) + 1
+    os.makedirs(out, exist_ok=True)
     final = final_threshold is not None
     if final:
         X["train"] = np.concatenate([X["train"], X["val"]]); y["train"] = np.concatenate([y["train"], y["val"]])
@@ -174,6 +175,7 @@ def main(data, out, weights, epochs=14, final_threshold=None):
         def __init__(s, net): super().__init__(); s.net = net
         def forward(s, x): return torch.softmax(s.net((x - MEAN) / STD), 1)
     cpu = m.to("cpu")
+    torch.save(cpu.state_dict(), os.path.join(out, "notespeak_mobilenetv2.pth"))     # save first, then export
     onnx_path = os.path.join(out, "notespeak.onnx")
     torch.onnx.export(Wrapped(cpu).eval(), torch.zeros(1, 3, 224, 224), onnx_path,
                       input_names=["image"], output_names=["probs"], opset_version=17, dynamo=False)
@@ -191,7 +193,6 @@ def main(data, out, weights, epochs=14, final_threshold=None):
         "hard_conditions": hard})
     json.dump({"classes": json.load(open(f"{data}/data_card.json"))["classes"], "threshold": threshold},
               open(os.path.join(out, "labels.json"), "w"), indent=2)
-    torch.save(cpu.state_dict(), os.path.join(out, "notespeak_mobilenetv2.pth"))
     print("hard conditions:", hard); print("not-sure threshold:", threshold, curve)
 
 

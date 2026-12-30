@@ -33,9 +33,10 @@ when it is recognised; take it away before showing the next.
 5. In live reading, a value is spoken only after three matching reads in a row.
 
 ## Results
-See `results/RESULTS.md`. On photo sessions never seen in training the model reads 90.4% of real notes
-correctly. At the app's confidence threshold, 95.8% of spoken values are correct, and 2.8% of pictures
-with no note are announced as a note. The classic baseline (ORB + Bag of Visual Words + SVM) reads 20.2%.
+See `results/RESULTS.md`. On table photos from sessions never seen in training the model reads 90.0% of notes
+correctly; on generated busy-background pictures 76.7%, and on generated folded or crumpled notes 61.1%
+(the earlier model: 37.9% and 19.4%). At the app's threshold, 99.1% of spoken values on table photos are
+correct. The classic baseline (ORB + Bag of Visual Words + SVM) reads 20.2% of notes.
 
 ## Folders
 - `docs/`        the app: page, styles, scripts, fonts, the model and the in-browser runtime

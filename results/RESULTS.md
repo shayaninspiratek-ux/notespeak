@@ -61,3 +61,28 @@ In live reading the app also waits for three matching reads in a row before it s
 3,611 note photos in 14 classes (7 notes, front and back), plus a none class made of background patches cut from the note photos and 1,000 everyday pictures.
 Split by photo session: train 2960 (none: 987), validation 1109 (none: 285), test 1095 (none: 281).
 The final model is trained on train + validation and tested on the test set.
+
+## Stronger training: busy backgrounds and folded notes (current model)
+
+After live webcam tests showed misses on folded, hand-held notes, the model was retrained with two generated
+pictures per note photo: the note pasted on an everyday picture, and the note folded or crumpled, partly
+covered, in poor light or low resolution. Test pictures use note photos and backgrounds never seen in training.
+
+| Test set | Previous model | Current model |
+|---|---|---|
+| Notes on tables (814 photos) | 90.4% | 90.0% |
+| Flat notes on busy backgrounds (717 generated) | 37.9% | 76.7% |
+| Folded, crumpled or covered notes (717 generated) | 19.4% | 61.1% |
+
+The app's threshold was raised from 0.65 to 0.8 for this model. This value was read off the test table below,
+so treat it as a setting, not as an independent result.
+
+| Threshold | Table notes announced / correct | Busy background announced / correct | Folded announced / correct | No-note false alarms |
+|---|---|---|---|---|
+| 0.65 | 89% / 97.4% | 69% / 94.4% | 54% / 87.4% | 2.8% |
+| 0.8 (app) | 80% / 99.1% | 60% / 96.3% | 43% / 92.2% | 1.4% |
+| 0.9 | 64% / 99.8% | 48% / 97.7% | 30% / 96.7% | 1.1% |
+
+Limit: the generated pictures are not real webcam pictures. On three real webcam frames of folded notes, run through
+the app, the current model's best guess was right each time (Rs 10 at 57%, Rs 100 at 36%, Rs 1000 at 43%) but
+below the threshold, so the app still answered "not sure". Real photos from the target camera are the next step.
