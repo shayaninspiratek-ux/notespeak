@@ -1,0 +1,8 @@
+torch
+timm
+opencv-python
+scikit-learn
+numpy
+matplotlib
+onnx
+onnxruntime

@@ -1,0 +1,20 @@
+{
+  "classes": [
+    "10_front",
+    "10_back",
+    "20_front",
+    "20_back",
+    "50_front",
+    "50_back",
+    "100_front",
+    "100_back",
+    "500_front",
+    "500_back",
+    "1000_front",
+    "1000_back",
+    "5000_front",
+    "5000_back",
+    "none"
+  ],
+  "threshold": 0.65
+}

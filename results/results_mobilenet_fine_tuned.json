@@ -1,0 +1,221 @@
+{
+  "model": "mobilenet_fine_tuned",
+  "accuracy": 0.8922,
+  "macro_precision": 0.894,
+  "macro_recall": 0.8863,
+  "macro_f1": 0.8869,
+  "note_accuracy": 0.8796,
+  "false_alarm_rate": 0.0712,
+  "confusion_matrix": [
+    [
+      100,
+      0,
+      0,
+      0,
+      9,
+      0,
+      1,
+      2
+    ],
+    [
+      9,
+      103,
+      0,
+      4,
+      3,
+      2,
+      1,
+      2
+    ],
+    [
+      2,
+      1,
+      81,
+      0,
+      2,
+      2,
+      0,
+      3
+    ],
+    [
+      1,
+      0,
+      0,
+      116,
+      4,
+      0,
+      1,
+      1
+    ],
+    [
+      6,
+      0,
+      0,
+      0,
+      105,
+      0,
+      0,
+      4
+    ],
+    [
+      2,
+      0,
+      3,
+      0,
+      15,
+      96,
+      0,
+      5
+    ],
+    [
+      4,
+      2,
+      0,
+      1,
+      2,
+      4,
+      115,
+      0
+    ],
+    [
+      6,
+      1,
+      0,
+      0,
+      6,
+      4,
+      3,
+      261
+    ]
+  ],
+  "labels": [
+    "10",
+    "20",
+    "50",
+    "100",
+    "500",
+    "1000",
+    "5000",
+    "no note"
+  ],
+  "ms_per_image": 5.7,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 3.8998,
+      "val_accuracy": 0.6817
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.8449,
+      "val_accuracy": 0.7791
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.7115,
+      "val_accuracy": 0.8413
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6282,
+      "val_accuracy": 0.8593
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5922,
+      "val_accuracy": 0.8774
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5631,
+      "val_accuracy": 0.8936
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.5243,
+      "val_accuracy": 0.908
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.5086,
+      "val_accuracy": 0.9161
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.4918,
+      "val_accuracy": 0.9161
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.4833,
+      "val_accuracy": 0.9161
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.477,
+      "val_accuracy": 0.9179
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.4715,
+      "val_accuracy": 0.9243
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.4639,
+      "val_accuracy": 0.917
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.4663,
+      "val_accuracy": 0.9125
+    }
+  ],
+  "not_sure_threshold": 0.5,
+  "not_sure_curve": [
+    {
+      "threshold": 0.0,
+      "answered": 1.0,
+      "accuracy_when_answered": 0.8913
+    },
+    {
+      "threshold": 0.5,
+      "answered": 0.9242,
+      "accuracy_when_answered": 0.9298
+    },
+    {
+      "threshold": 0.6,
+      "answered": 0.8639,
+      "accuracy_when_answered": 0.9493
+    },
+    {
+      "threshold": 0.65,
+      "answered": 0.8365,
+      "accuracy_when_answered": 0.9552
+    },
+    {
+      "threshold": 0.7,
+      "answered": 0.7954,
+      "accuracy_when_answered": 0.9621
+    },
+    {
+      "threshold": 0.8,
+      "answered": 0.6767,
+      "accuracy_when_answered": 0.973
+    },
+    {
+      "threshold": 0.9,
+      "answered": 0.4594,
+      "accuracy_when_answered": 0.9761
+    }
+  ],
+  "answered_at_threshold": 0.9242,
+  "accuracy_when_answered": 0.9298,
+  "hard_conditions": {
+    "normal": 0.8922,
+    "dark": 0.8237,
+    "blurred": 0.8621,
+    "low_resolution": 0.8749,
+    "upside_down": 0.8822
+  }
+}

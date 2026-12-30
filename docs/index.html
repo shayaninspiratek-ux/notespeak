@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="NoteSpeak reads Pakistani currency notes aloud for blind and low-vision people. It runs in your browser; photos never leave your device.">
+<meta name="theme-color" content="#14231c">
+<title>NoteSpeak: Pakistani note reader</title>
+<link rel="preload" href="fonts/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="NoteSpeak home">
+    <svg viewBox="0 0 44 26" aria-hidden="true"><rect x="1" y="1" width="42" height="24" rx="3"/><circle cx="22" cy="13" r="6"/><path d="M6 6h5M33 20h5"/></svg>
+    <span>NoteSpeak</span>
+  </a>
+  <div class="top-tools">
+    <label class="pick"><span class="sr">Voice</span>
+      <select id="voice">
+        <option value="en">English voice</option>
+        <option value="ur">Urdu voice</option>
+        <option value="off">Voice off</option>
+      </select>
+    </label>
+    <button class="ghost" id="presentBtn" type="button" aria-pressed="false">Presentation view</button>
+  </div>
+</header>
+
+<main class="desk">
+
+  <section class="reader" aria-label="Camera">
+    <div class="modes" role="radiogroup" aria-label="What to do with each note">
+      <button type="button" role="radio" aria-checked="true" data-mode="say">Say each note</button>
+      <button type="button" role="radio" aria-checked="false" data-mode="count">Count many notes</button>
+    </div>
+
+    <div class="finder">
+      <video id="video" autoplay playsinline muted></video>
+      <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="finder-msg" id="finderMsg">Press Start and allow the camera.</p>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="startBtn" type="button">Start reading</button>
+      <button class="ghost" id="onceBtn" type="button">Read once</button>
+      <button class="ghost" id="uploadBtn" type="button">Use a photo</button>
+      <button class="ghost" id="flipBtn" type="button" hidden>Switch camera</button>
+      <input type="file" id="file" accept="image/*" hidden>
+    </div>
+
+    <p class="how" id="how">Hold one note inside the corners so it fills most of the square. NoteSpeak says the value when it has seen the same note three times in a row.</p>
+
+    <details class="collect" id="collect" hidden>
+      <summary>Save my own training photos</summary>
+      <div class="collect-row">
+        <select id="label" aria-label="Which note and side is in the square"></select>
+        <button class="ghost" id="saveBtn" type="button">Save photo</button>
+      </div>
+      <p id="saved">Photos go to the my_photos folder on this computer.</p>
+    </details>
+  </section>
+
+  <section class="reading" id="reading" aria-label="Result" data-state="idle">
+    <svg class="rosette" viewBox="-100 -100 200 200" aria-hidden="true"><g id="petals"></g></svg>
+    <div class="reading-body" aria-live="polite">
+      <p class="lead" id="lead">Waiting for a note</p>
+      <p class="value" id="value"><span class="rs">Rs</span><span id="num">0</span></p>
+      <p class="words" id="words">Show a note to the camera.</p>
+      <p class="words-ur" id="wordsUr" lang="ur" dir="rtl"></p>
+    </div>
+    <figure class="seen" id="seen" hidden>
+      <canvas id="seenCanvas" width="224" height="224"></canvas>
+      <figcaption id="seenCap">What the model looked at</figcaption>
+    </figure>
+    <div class="odds" id="odds" aria-label="Confidence for each note"></div>
+  </section>
+
+  <section class="ledger" id="ledger" aria-label="Counted notes">
+    <div class="ledger-head">
+      <h2>Counted notes</h2>
+      <div class="ledger-tools">
+        <button class="ghost" id="addBtn" type="button">Add this note</button>
+        <button class="ghost" id="undoBtn" type="button">Undo last</button>
+        <button class="ghost" id="clearBtn" type="button">Clear</button>
+        <button class="ghost" id="sayTotalBtn" type="button">Say total</button>
+      </div>
+    </div>
+    <div class="slips" id="slips"><p class="empty">Nothing counted yet. Choose "Count many notes", then show notes one at a time.</p></div>
+    <p class="total"><span>Total</span><strong id="total">Rs 0</strong><em id="count">0 notes</em></p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>Reads the value of current Pakistani notes. It cannot tell real notes from fake ones. Pictures are processed on this device and are not uploaded.</p>
+  <p class="keys">Keys: Space reads once, S starts or stops, A adds, U undoes, T says the total, P is presentation view.</p>
+</footer>
+
+<script src="ort/ort.wasm.min.js"></script>
+<script src="find-note.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

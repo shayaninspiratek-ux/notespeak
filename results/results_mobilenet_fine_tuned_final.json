@@ -1,0 +1,207 @@
+{
+  "model": "mobilenet_fine_tuned_final",
+  "accuracy": 0.9169,
+  "macro_precision": 0.9174,
+  "macro_recall": 0.9105,
+  "macro_f1": 0.9133,
+  "note_accuracy": 0.9042,
+  "false_alarm_rate": 0.0463,
+  "confusion_matrix": [
+    [
+      98,
+      0,
+      0,
+      0,
+      4,
+      4,
+      1,
+      5
+    ],
+    [
+      5,
+      113,
+      0,
+      2,
+      1,
+      2,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      85,
+      0,
+      0,
+      0,
+      1,
+      4
+    ],
+    [
+      0,
+      0,
+      0,
+      115,
+      1,
+      5,
+      0,
+      2
+    ],
+    [
+      5,
+      0,
+      0,
+      1,
+      103,
+      2,
+      1,
+      3
+    ],
+    [
+      2,
+      0,
+      2,
+      1,
+      10,
+      100,
+      0,
+      6
+    ],
+    [
+      3,
+      0,
+      0,
+      0,
+      2,
+      1,
+      122,
+      0
+    ],
+    [
+      4,
+      0,
+      0,
+      1,
+      3,
+      3,
+      2,
+      268
+    ]
+  ],
+  "labels": [
+    "10",
+    "20",
+    "50",
+    "100",
+    "500",
+    "1000",
+    "5000",
+    "no note"
+  ],
+  "ms_per_image": 5.5,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 3.6412
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.8375
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.7176
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6373
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.586
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.572
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.5488
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.5179
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.5024
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.4897
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.4715
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.478
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.4687
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.4594
+    }
+  ],
+  "not_sure_threshold": 0.5,
+  "not_sure_curve": [
+    {
+      "threshold": 0.0,
+      "answered": 1.0,
+      "accuracy_when_answered": 0.916
+    },
+    {
+      "threshold": 0.5,
+      "answered": 0.9333,
+      "accuracy_when_answered": 0.9452
+    },
+    {
+      "threshold": 0.6,
+      "answered": 0.8922,
+      "accuracy_when_answered": 0.958
+    },
+    {
+      "threshold": 0.65,
+      "answered": 0.8621,
+      "accuracy_when_answered": 0.9629
+    },
+    {
+      "threshold": 0.7,
+      "answered": 0.8292,
+      "accuracy_when_answered": 0.9703
+    },
+    {
+      "threshold": 0.8,
+      "answered": 0.7333,
+      "accuracy_when_answered": 0.9801
+    },
+    {
+      "threshold": 0.9,
+      "answered": 0.5379,
+      "accuracy_when_answered": 0.9847
+    }
+  ],
+  "answered_at_threshold": 0.9333,
+  "accuracy_when_answered": 0.9452,
+  "hard_conditions": {
+    "normal": 0.9169,
+    "dark": 0.8621,
+    "blurred": 0.8822,
+    "low_resolution": 0.8959,
+    "upside_down": 0.9041
+  }
+}
